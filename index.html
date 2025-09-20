@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open Relationship vs Closed Relationship</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #d32f2f;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 1.2em;
+            color: #555;
+        }
+
+        .tables-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: space-between;
+            margin-bottom: 50px;
+        }
+
+        .table-section {
+            flex: 1;
+            min-width: 300px;
+            background-color: #fafafa;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .table-header {
+            background-color: #1976d2;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.3em;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background-color: #e3f2fd;
+            cursor: pointer;
+        }
+
+        .reasons-table {
+            margin-top: 40px;
+        }
+
+        .reasons-table th {
+            background-color: #388e3c;
+            color: white;
+        }
+
+        .open-reasons th {
+            background-color: #43a047;
+        }
+
+        .closed-reasons th {
+            background-color: #e53935;
+        }
+
+        .clickable-row {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .clickable-row::after {
+            content: "👉 Click para makita ang detalye";
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #666;
+            font-size: 0.9em;
+            opacity: 0.7;
+        }
+
+        .details {
+            display: none;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-top: 2px solid #ddd;
+        }
+
+        .details.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .detail-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            transition: filter 2s ease;
+        }
+
+        .glow-effect {
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                box-shadow: 0 0 10px #ffeb3b;
+                filter: hue-rotate(0deg) saturate(1);
+            }
+            to {
+                box-shadow: 0 0 20px #ff5722;
+                filter: hue-rotate(180deg) saturate(1.5);
+            }
+        }
+
+        .voice-button {
+            background-color: #673ab7;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .voice-button:hover {
+            background-color: #512da8;
+            transform: scale(1.05);
+        }
+
+        .audio-controls {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            color: #777;
+            font-style: italic;
+        }
+
+        @media (max-width: 768px) {
+            .tables-container {
+                flex-direction: column;
+            }
+            
+            .table-section {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Mga Era ng Relasyon at Pagpipilian</h1>
+        
+        <div class="intro">
+            <p><strong>GAWA KA NG HTML, CSS, SCRIPT PARA SA TABLE NG Ang rason kung bakit ayoko na sa monogamy era, bigamy era, ex era o kung ano man yun may 10 utos kung bakit gusto ko na pumasok sa open relationship vs close relationship</strong></p>
+            <p>Ibatas na ang polygamy lahat sila taken kasi kapag hindi taken lahat may sabit wasak sila kung silang babae lamang ang pwede manligaw hindi ka mahihirapan magmahal ng tapat at totoo.</p>
+        </div>
+
+        <div class="tables-container">
+            <div class="table-section">
+                <div class="table-header">Mga Era ng Relasyon</div>
+                <table>
+                    <tr class="clickable-row" onclick="showDetails('era1')">
+                        <td><strong>Monogamy Era</strong></td>
+                        <td>Panahon ng pagiging eksklusibo sa isang tao</td>
+                    </tr>
+                    <tr class="clickable-row" onclick="showDetails('era2')">
+                        <td><strong>Bigamy Era</strong></td>
+                        <td>Panahon ng pagpapakasal sa dalawa o higit pang tao nang sabay-sabay</td>
+                    </tr>
+                    <tr class="clickable-row" onclick="showDetails('era3')">
+                        <td><strong>Ex Era</strong></td>
+                        <td>Panahon ng mga dating relasyon at mga nakaraang kasintahan</td>
+                    </tr>
+                    <tr class="clickable-row" onclick="showDetails('era4')">
+                        <td><strong>Polygamy Era</strong></td>
+                        <td>Panahon ng pagkakaroon ng maraming kasintahan nang sabay-sabay</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="table-section">
+                <div class="table-header">Kaugnayan sa Kasalukuyan</div>
+                <table>
+                    <tr class="clickable-row" onclick="showDetails('current1')">
+                        <td><strong>Taken Status</strong></td>
+                        <td>Lahat ay may kasintahan na</td>
+                    </tr>
+                    <tr class="clickable-row" onclick="showDetails('current2')">
+                        <td><strong>Sabit Effect</strong></td>
+                        <td>Kapag hindi taken, may sabit na wasak</td>
+                    </tr>
+                    <tr class="clickable-row" onclick="showDetails('current3')">
+                        <td><strong>Gender Bias</strong></td>
+                        <td>Lamang ang mga babae ang pwedeng manligaw</td>
+                    </tr>
+                    <tr class="clickable-row" onclick="showDetails('current4')">
+                        <td><strong>Honesty Challenge</strong></td>
+                        <td>Mahirap magmahal ng tapat at totoo</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="reasons-table">
+            <h2 style="text-align: center; color: #388e3c; margin-bottom: 20px;">10 Utos: Open Relationship vs Closed Relationship</h2>
+            
+            <div class="tables-container">
+                <div class="table-section">
+                    <div class="table-header open-reasons">Open Relationship</div>
+                    <table>
+                        <tr class="clickable-row" onclick="showReasonDetail('open1')">
+                            <td><strong>Utó 1:</strong></td>
+                            <td>Malaya kang magpakilig sa iba't ibang tao nang walang paghihirap</td>
+                        </tr>
+                        <tr class="clickable-row" onclick="showReasonDetail('open2')">
+                            <td><strong>Utó 2:</strong></td>
+                            <td>Walang pagbabawal sa pag-iisip at damdamin</td>
+                        </tr>
+                        <tr class="clickable-row" onclick="showReasonDetail('open3')">
+                            <td><strong>Utó 3:</strong></td>
+                            <td>Nagbibigay ng espasyo para sa personal na paglago</td>
+                        </tr>
+                        <tr class="clickable-row" onclick="showReasonDetail('open4')">
+                            <td><strong>Utó 4:</strong></td>
+                            <td>Wala kang kinakailangang itago o ikubli</td>
+                        </tr>
+                        <tr class="clickable-row" onclick="showReasonDetail('open5')">
+                            <td><strong>Utó 5:</strong></td>
+                            <td>Malayo sa tradisyonal na pagmamahalan</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="table-section">
+                    <div class="table-header closed-reasons">Closed Relationship</div>
+                    <table>
+                        <tr class="clickable-row" onclick="showReasonDetail('closed1')">
+                            <td><strong>Utó 1:</strong></td>
+                            <td>Nakakulong sa isang tao lamang</td>
+                        </tr>
+                        <tr class="clickable-row" onclick="showReasonDetail('closed2')">
+                            <td><strong>Utó 2:</strong></td>
+                            <td>Mayroong limitasyon sa kalayaan</td>
+                        </tr>
+                        <tr class="clickable-row" onclick="showReasonDetail('closed3')">
+                            <td><strong>Utó 3:</strong></td>
+                            <td>Nakakadepende sa isa lamang</td>
+                        </tr>
+                        <tr class="clickable-row" onclick="showReasonDetail('closed4')">
+                            <td><strong>Utó 4:</strong></td>
+                            <td>Mayroong pagbabawal sa pagkilos</td>
+                        </tr>
+                        <tr class="clickable-row" onclick="showReasonDetail('closed5')">
+                            <td><strong>Utó 5:</strong></td>
+                            <td>Nakakapagod na umasa lamang sa isa</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Details Sections -->
+        <div id="era1-details" class="details">
+            <img src="https://picsum.photos/seed/monogamy/400/200.jpg" alt="Monogamy Era" class="detail-image">
+            <p><strong>Monogamy Era:</strong> Panahon kung saan ang tao ay nakikipagrelasyon lamang sa isang tao nang eksklusibo. Ito ay tradisyunal na modelo ng relasyon na pinaniniwalaan ng marami bilang ang tamang paraan ng pagmamahalan.</p>
+            <button class="voice-button" onclick="speakText('Monogamy Era: Panahon kung saan ang tao ay nakikipagrelasyon lamang sa isang tao nang eksklusibo. Ito ay tradisyunal na modelo ng relasyon na pinaniniwalaan ng marami bilang ang tamang paraan ng pagmamahalan.')">Ibosesin</button>
+        </div>
+
+        <div id="era2-details" class="details">
+            <img src="https://picsum.photos/seed/bigamy/400/200.jpg" alt="Bigamy Era" class="detail-image">
+            <p><strong>Bigamy Era:</strong> Panahon kung saan ang isang tao ay nagpapakasal sa dalawa o higit pang tao nang sabay-sabay. Ito ay ilegal sa karamihan ng bansa at pinagbabawal ng batas.</p>
+            <button class="voice-button" onclick="speakText('Bigamy Era: Panahon kung saan ang isang tao ay nagpapakasal sa dalawa o higit pang tao nang sabay-sabay. Ito ay ilegal sa karamihan ng bansa at pinagbabawal ng batas.')">Ibosesin</button>
+        </div>
+
+        <div id="era3-details" class="details">
+            <img src="https://picsum.photos/seed/ex-era/400/200.jpg" alt="Ex Era" class="detail-image">
+            <p><strong>Ex Era:</strong> Panahon ng mga dating relasyon at mga nakaraang kasintahan. Sa panahong ito, maraming mga bagay-bagay na dapat malaman at maunawaan tungkol sa mga nakaraang relasyon.</p>
+            <button class="voice-button" onclick="speakText('Ex Era: Panahon ng mga dating relasyon at mga nakaraang kasintahan. Sa panahong ito, maraming mga bagay-bagay na dapat malaman at maunawaan tungkol sa mga nakaraang relasyon.')">Ibosesin</button>
+        </div>
+
+        <div id="era4-details" class="details">
+            <img src="https://picsum.photos/seed/polygamy/400/200.jpg" alt="Polygamy Era" class="detail-image">
+            <p><strong>Polygamy Era:</strong> Panahon kung saan ang isang tao ay may maraming kasintahan nang sabay-sabay. Ito ay karaniwang nauugnay sa ilang kultura at relihiyon, ngunit pinagbabawal sa maraming lugar.</p>
+            <button class="voice-button" onclick="speakText('Polygamy Era: Panahon kung saan ang isang tao ay may maraming kasintahan nang sabay-sabay. Ito ay karaniwang nauugnay sa ilang kultura at relihiyon, ngunit pinagbabawal sa maraming lugar.')">Ibosesin</button>
+        </div>
+
+        <div id="current1-details" class="details">
+            <img src="https://picsum.photos/seed/taken-status/400/200.jpg" alt="Taken Status" class="detail-image">
+            <p><strong>Taken Status:</strong> Sa kasalukuyang panahon, halos lahat ng tao ay may kasintahan na. Ito ay nagdudulot ng pagkakaiba sa pagitan ng mga taong may relasyon at mga single.</p>
+            <button class="voice-button" onclick="speakText('Taken Status: Sa kasalukuyang panahon, halos lahat ng tao ay may kasintahan na. Ito ay nagdudulot ng pagkakaiba sa pagitan ng mga taong may relasyon at mga single.')">Ibosesin</button>
+        </div>
+
+        <div id="current2-details" class="details">
+            <img src="https://picsum.photos/seed/sabit-effect/400/200.jpg" alt="Sabit Effect" class="detail-image">
+            <p><strong>Sabit Effect:</strong> Kapag hindi taken, maraming mga tao ang nakikita mo ay may sabit na wasak. Ito ay isang uri ng stigma na nakakaimpluwensya sa pag-iisip at emosyon ng isang tao.</p>
+            <button class="voice-button" onclick="speakText('Sabit Effect: Kapag hindi taken, maraming mga tao ang nakikita mo ay may sabit na wasak. Ito ay isang uri ng stigma na nakakaimpluwensya sa pag-iisip at emosyon ng isang tao.')">Ibosesin</button>
+        </div>
+
+        <div id="current3-details" class="details">
+            <img src="https://picsum.photos/seed/gender-bias/400/200.jpg" alt="Gender Bias" class="detail-image">
+            <p><strong>Gender Bias:</strong> Sa kasalukuyang lipunan, lamang ang mga babae ang pwedeng manligaw. Ito ay nagdudulot ng hindi pantay-pantay na pagtrato sa pagitan ng lalaki at babae sa aspeto ng pagmamahalan.</p>
+            <button class="voice-button" onclick="speakText('Gender Bias: Sa kasalukuyang lipunan, lamang ang mga babae ang pwedeng manligaw. Ito ay nagdudulot ng hindi pantay-pantay na pagtrato sa pagitan ng lalaki at babae sa aspeto ng pagmamahalan.')">Ibosesin</button>
+        </div>
+
+        <div id="current4-details" class="details">
+            <img src="https://picsum.photos/seed/honesty-challenge/400/200.jpg" alt="Honesty Challenge" class="detail-image">
+            <p><strong>Honesty Challenge:</strong> Mahirap magmahal ng tapat at totoo sa kasalukuyang panahon dahil sa maraming distorsyon at mga pagsubok na hindi totoo. Ito ay nagdudulot ng pagkawala ng tiwala sa mga relasyon.</p>
+            <button class="voice-button" onclick="speakText('Honesty Challenge: Mahirap magmahal ng tapat at totoo sa kasalukuyang panahon dahil sa maraming distorsyon at mga pagsubok na hindi totoo. Ito ay nagdudulot ng pagkawala ng tiwala sa mga relasyon.')">Ibosesin</button>
+        </div>
+
+        <div id="open1-details" class="details">
+            <img src="https://picsum.photos/seed/open-freedom/400/200.jpg" alt="Open Relationship Freedom" class="detail-image glow-effect">
+            <p><strong>Utó 1 (Open):</strong> Malaya kang magpakilig sa iba't ibang tao nang walang paghihirap. Sa open relationship, hindi ka nakakulong sa isang tao lamang, kaya mas malaya kang magpakilig at magkaroon ng iba't ibang karanasan.</p>
+            <button class="voice-button" onclick="speakText('Utó 1 (Open): Malaya kang magpakilig sa iba\'t ibang tao nang walang paghihirap. Sa open relationship, hindi ka nakakulong sa isang tao lamang, kaya mas malaya kang magpakilig at magkaroon ng iba\'t ibang karanasan.')">Ibosesin</button>
+        </div>
+
+        <div id="open2-details" class="details">
+            <img src="https://picsum.photos/seed/open-mindset/400/200.jpg" alt="Open Mindset" class="detail-image glow-effect">
+            <p><strong>Utó 2 (Open):</strong> Walang pagbabawal sa pag-iisip at damdamin. Sa open relationship, hindi ka nakakulong sa tradisyonal na pag-iisip tungkol sa pagmamahalan, kaya mas malaya kang mag-isip at magdamdam.</p>
+            <button class="voice-button" onclick="speakText('Utó 2 (Open): Walang pagbabawal sa pag-iisip at damdamin. Sa open relationship, hindi ka nakakulong sa tradisyonal na pag-iisip tungkol sa pagmamahalan, kaya mas malaya kang mag-isip at magdamdam.')">Ibosesin</button>
+        </div>
+
+        <div id="open3-details" class="details">
+            <img src="https://picsum.photos/seed/personal-growth/400/200.jpg" alt="Personal Growth" class="detail-image glow-effect">
+            <p><strong>Utó 3 (Open):</strong> Nagbibigay ng espasyo para sa personal na paglago. Sa open relationship, mayroon kang oras at espasyo para sa iyong sarili, kaya mas madaling magkaroon ng personal na pag-unlad.</p>
+            <button class="voice-button" onclick="speakText('Utó 3 (Open): Nagbibigay ng espasyo para sa personal na paglago. Sa open relationship, mayroon kang oras at espasyo para sa iyong sarili, kaya mas madaling magkaroon ng personal na pag-unlad.')">Ibosesin</button>
+        </div>
+
+        <div id="open4-details" class="details">
+            <img src="https://picsum.photos/seed/no-secrets/400/200.jpg" alt="No Secrets" class="detail-image glow-effect">
+            <p><strong>Utó 4 (Open):</strong> Wala kang kinakailangang itago o ikubli. Sa open relationship, hindi ka nakakulong sa pagtatago ng mga bagay-bagay, kaya mas bukas at tunay ang iyong relasyon.</p>
+            <button class="voice-button" onclick="speakText('Utó 4 (Open): Wala kang kinakailangang itago o ikubli. Sa open relationship, hindi ka nakakulong sa pagtatago ng mga bagay-bagay, kaya mas bukas at tunay ang iyong relasyon.')">Ibosesin</button>
+        </div>
+
+        <div id="open5-details" class="details">
+            <img src="https://picsum.photos/seed/modern-love/400/200.jpg" alt="Modern Love" class="detail-image glow-effect">
+            <p><strong>Utó 5 (Open):</strong> Wala kang kinakailangang itago o ikubli. Sa open relationship, hindi ka nakakulong sa pagtatago ng mga bagay-bagay, kaya mas bukas at tunay ang iyong relasyon.</p>
+            <button class="voice-button" onclick="speakText('Utó 5 (Open): Wala kang kinakailangang itago o ikubli. Sa open relationship, hindi ka nakakulong sa pagtatago ng mga bagay-bagay, kaya mas bukas at tunay ang iyong relasyon.')">Ibosesin</button>
+        </div>
+
+        <div id="closed1-details" class="details">
+            <img src="https://picsum.photos/seed/closed-lock/400/200.jpg" alt="Closed Lock" class="detail-image glow-effect">
+            <p><strong>Utó 1 (Closed):</strong> Nakakulong sa isang tao lamang. Sa closed relationship, ikaw ay nakakulong sa isang tao lamang, kaya hindi ka makakaranas ng iba't ibang karanasan sa pagmamahalan.</p>
+            <button class="voice-button" onclick="speakText('Utó 1 (Closed): Nakakulong sa isang tao lamang. Sa closed relationship, ikaw ay nakakulong sa isang tao lamang, kaya hindi ka makakaranas ng iba\'t ibang karanasan sa pagmamahalan.')">Ibosesin</button>
+        </div>
+
+        <div id="closed2-details" class="details">
+            <img src="https://picsum.photos/seed/closed-limitations/400/200.jpg" alt="Closed Limitations" class="detail-image glow-effect">
+            <p><strong>Utó 2 (Closed):</strong> Mayroong limitasyon sa kalayaan. Sa closed relationship, ikaw ay may limitasyon sa iyong kalayaan, kaya hindi ka makakaranas ng iba't ibang karanasan.</p>
+            <button class="voice-button" onclick="speakText('Utó 2 (Closed): Mayroong limitasyon sa kalayaan. Sa closed relationship, ikaw ay may limitasyon sa iyong kalayaan, kaya hindi ka makakaranas ng iba\'t ibang karanasan.')">Ibosesin</button>
+        </div>
+
+        <div id="closed3-details" class="details">
+            <img src="https://picsum.photos/seed/closed-dependence/400/200.jpg" alt="Closed Dependence" class="detail-image glow-effect">
+            <p><strong>Utó 3 (Closed):</strong> Nakakadepende sa isa lamang. Sa closed relationship, ikaw ay nakadepende sa isang tao lamang, kaya hindi ka makakaranas ng independensiya.</p>
+            <button class="voice-button" onclick="speakText('Utó 3 (Closed): Nakakadepende sa isa lamang. Sa closed relationship, ikaw ay nakadepende sa isang tao lamang, kaya hindi ka makakaranas ng independensiya.')">Ibosesin</button>
+        </div>
+
+        <div id="closed4-details" class="details">
+            <img src="https://picsum.photos/seed/closed-rules/400/200.jpg" alt="Closed Rules" class="detail-image glow-effect">
+            <p><strong>Utó 4 (Closed):</strong> Mayroong pagbabawal sa pagkilos. Sa closed relationship, ikaw ay mayroong maraming pagbabawal sa iyong kilos, kaya hindi ka makakaranas ng kalayaan.</p>
+            <button class="voice-button" onclick="speakText('Utó 4 (Closed): Mayroong pagbabawal sa pagkilos. Sa closed relationship, ikaw ay mayroong maraming pagbabawal sa iyong kilos, kaya hindi ka makakaranas ng kalayaan.')">Ibosesin</button>
+        </div>
+
+        <div id="closed5-details" class="details">
+            <img src="https://picsum.photos/seed/closed-expectation/400/200.jpg" alt="Closed Expectation" class="detail-image glow-effect">
+            <p><strong>Utó 5 (Closed):</strong> Nakakapagod na umasa lamang sa isa. Sa closed relationship, ikaw ay nakakapagod na umasa lamang sa isang tao, kaya hindi ka makakaranas ng iba't ibang karanasan.</p>
+            <button class="voice-button" onclick="speakText('Utó 5 (Closed): Nakakapagod na umasa lamang sa isa. Sa closed relationship, ikaw ay nakakapagod na umasa lamang sa isang tao, kaya hindi ka makakaranas ng iba\'t ibang karanasan.')">Ibosesin</button>
+        </div>
+
+        <div class="footer">
+            <p>"Ang pagmamahal ay hindi lamang sa isang tao, kundi sa iyong sariling kalayaan."</p>
+        </div>
+    </div>
+
+    <script>
+        function showDetails(id) {
+            // Hide all details first
+            const allDetails = document.querySelectorAll('.details');
+            allDetails.forEach(detail => detail.classList.remove('active'));
+            
+            // Show selected detail
+            const selectedDetail = document.getElementById(id + '-details');
+            if (selectedDetail) {
+                selectedDetail.classList.add('active');
+                
+                // Apply glow effect to image
+                const img = selectedDetail.querySelector('.detail-image');
+                if (img) {
+                    img.classList.add('glow-effect');
+                    
+                    // Change colors periodically
+                    setInterval(() => {
+                        img.style.filter = `hue-rotate(${Math.random() * 360}deg) saturate(${Math.random() * 1.5 + 0.5})`;
+                    }, 2000);
+                }
+            }
+        }
+
+        function showReasonDetail(id) {
+            showDetails(id);
+        }
+
+        // Voice synthesis function
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'tl-PH'; // Tagalog language
+                utterance.rate = 0.8; // Slightly slower rate for better understanding
+                speechSynthesis.speak(utterance);
+            } else {
+                alert('Sorry, your browser does not support text-to-speech.');
+            }
+        }
+
+        // Initialize with some default content visible
+        document.addEventListener('DOMContentLoaded', function() {
+            // You can add any initialization code here
+        });
+    </script>
+</body>
+</html>
